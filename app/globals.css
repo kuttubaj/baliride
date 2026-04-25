@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg: #ffffff;
+    --color-soft: #f8f8f8;
+    --color-text-primary: #111111;
+    --color-text-secondary: #666666;
+    --color-accent: #ffd54a;
+    --color-accent-hover: #f5c800;
+    --color-border: #eaeaea;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+    --shadow-card-hover: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-modal: 0 8px 40px rgba(0,0,0,0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #111111;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #aaaaaa;
+  }
+}
+
+@layer utilities {
+  .container-main {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-main {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-main {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+  .card-shadow:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .accent-btn {
+    background-color: var(--color-accent);
+    color: #111111;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .accent-btn:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-1px);
+  }
+  .accent-btn:active {
+    transform: translateY(0);
+  }
+  .accent-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ghost-btn {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid var(--color-border);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .ghost-btn:hover {
+    border-color: #111111;
+    background-color: #f5f5f5;
+    transform: translateY(-1px);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.375rem;
+    line-height: 1;
+  }
+  .badge-accent {
+    background-color: var(--color-accent);
+    color: #111111;
+  }
+  .badge-dark {
+    background-color: #111111;
+    color: #ffffff;
+  }
+  .badge-outline {
+    border: 1.5px solid var(--color-border);
+    color: var(--color-text-secondary);
+    background-color: transparent;
+  }
+
+  .text-heading {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-primary);
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
+  }
+  .input-field:focus {
+    border-color: #111111;
+  }
+  .input-field::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+
+  .overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 40;
+  }
+}
